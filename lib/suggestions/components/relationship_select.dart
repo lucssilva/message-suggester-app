@@ -36,6 +36,7 @@ class _RelationshipSelectState extends State<RelationshipSelect> {
   Widget build(BuildContext context) => Column(
     children: [
       AppSelect(
+        key: const Key('relationshipSelect'),
         placeholder: 'Select relationship',
         items: RelationshipPreset.values
             .map((r) => SelectItem(value: r.name, label: r.label))

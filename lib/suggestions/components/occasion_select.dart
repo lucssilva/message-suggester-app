@@ -37,6 +37,7 @@ class _OccasionSelectState extends State<OccasionSelect> {
   Widget build(BuildContext context) => Column(
     children: [
       AppSelect(
+        key: const Key('occasionSelect'),
         placeholder: 'Select occasion',
         items: OccasionPreset.values
             .map((o) => SelectItem(value: o.name, label: o.label))
