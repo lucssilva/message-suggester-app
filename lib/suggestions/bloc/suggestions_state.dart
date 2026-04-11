@@ -1,4 +1,6 @@
 import 'package:equatable/equatable.dart';
+import 'package:message_suggester_app/suggestions/bloc/suggestions_cubit.dart' show SuggestionsCubit;
+import 'package:message_suggester_app/suggestions/suggestions.dart' show SuggestionsCubit;
 
 /// State for [SuggestionsCubit].
 sealed class SuggestionsState extends Equatable {

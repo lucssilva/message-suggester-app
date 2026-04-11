@@ -1,8 +1,8 @@
 import 'package:bloc/bloc.dart';
+import 'package:message_suggester_app/suggestions/bloc/suggestions_state.dart';
 import 'package:message_suggester_app/suggestions/data/exceptions.dart';
 import 'package:message_suggester_app/suggestions/data/suggestion_request.dart';
 import 'package:message_suggester_app/suggestions/data/suggestions_api_client.dart';
-import 'package:message_suggester_app/suggestions/bloc/suggestions_state.dart';
 
 /// Cubit managing suggestions state.
 ///

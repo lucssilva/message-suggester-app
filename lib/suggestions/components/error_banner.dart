@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
-
 import 'package:message_suggester_app/suggestions/tokens/app_icons.dart';
+import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// Error banner displaying a user-friendly error message.
 class ErrorBanner extends StatelessWidget {

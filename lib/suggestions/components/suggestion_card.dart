@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
-
 import 'package:message_suggester_app/suggestions/tokens/app_icons.dart';
+import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// A card displaying a single suggestion with copy and share actions.
 class SuggestionCard extends StatelessWidget {

@@ -8,11 +8,11 @@ class App extends StatelessWidget {
   const App({super.key});
 
   @override
-  Widget build(context) => ShadApp.custom(
-    appBuilder: (context) => MaterialApp(
+  Widget build(BuildContext context) => ShadApp.custom(
+    appBuilder: (context) => const MaterialApp(
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
-      home: const _AppHome(),
+      home: _AppHome(),
     ),
   );
 }
@@ -21,7 +21,7 @@ class _AppHome extends StatelessWidget {
   const _AppHome();
 
   @override
-  Widget build(context) => SuggestionsPage(
+  Widget build(BuildContext context) => SuggestionsPage(
     apiClient: SuggestionsApiClient(
       httpClient: http.Client(),
       baseUrl: const String.fromEnvironment(

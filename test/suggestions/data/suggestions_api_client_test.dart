@@ -32,36 +32,55 @@ void main() {
 
   group('SuggestionsApiClient', () {
     test('returns SuggestionResponse on 200', () async {
-      when(() => mockHttpClient.post(any(), headers: any(named: 'headers'), body: any(named: 'body')))
-          .thenAnswer((_) async => http.Response(
-                '{"suggestions": ["msg1", "msg2", "msg3"]}',
-                200,
-              ));
+      when(
+        () => mockHttpClient.post(
+          any(),
+          headers: any(named: 'headers'),
+          body: any(named: 'body'),
+        ),
+      ).thenAnswer(
+        (_) async => http.Response(
+          '{"suggestions": ["msg1", "msg2", "msg3"]}',
+          200,
+        ),
+      );
 
       final response = await apiClient.fetchSuggestions(request);
 
       expect(response.suggestions, ['msg1', 'msg2', 'msg3']);
     });
 
-    test('throws ValidationException on 400', () {
-      when(() => mockHttpClient.post(any(), headers: any(named: 'headers'), body: any(named: 'body')))
-          .thenAnswer((_) async => http.Response('{}', 400));
+    test('throws ValidationException on 400', () async {
+      when(
+        () => mockHttpClient.post(
+          any(),
+          headers: any(named: 'headers'),
+          body: any(named: 'body'),
+        ),
+      ).thenAnswer((_) async => http.Response('{}', 400));
 
-      expectLater(
+      await expectLater(
         apiClient.fetchSuggestions(request),
         throwsA(isA<ValidationException>()),
       );
     });
 
-    test('throws RateLimitException on 429 with retryAfter', () {
-      when(() => mockHttpClient.post(any(), headers: any(named: 'headers'), body: any(named: 'body')))
-          .thenAnswer((_) async => http.Response(
-                '{}',
-                429,
-                headers: {'retry-after': '30'},
-              ));
+    test('throws RateLimitException on 429 with retryAfter', () async {
+      when(
+        () => mockHttpClient.post(
+          any(),
+          headers: any(named: 'headers'),
+          body: any(named: 'body'),
+        ),
+      ).thenAnswer(
+        (_) async => http.Response(
+          '{}',
+          429,
+          headers: {'retry-after': '30'},
+        ),
+      );
 
-      expectLater(
+      await expectLater(
         apiClient.fetchSuggestions(request),
         throwsA(
           isA<RateLimitException>().having(
@@ -73,47 +92,70 @@ void main() {
       );
     });
 
-    test('throws RateLimitException with default retryAfter when header missing', () {
-      when(() => mockHttpClient.post(any(), headers: any(named: 'headers'), body: any(named: 'body')))
-          .thenAnswer((_) async => http.Response('{}', 429));
-
-      expectLater(
-        apiClient.fetchSuggestions(request),
-        throwsA(
-          isA<RateLimitException>().having(
-            (e) => e.retryAfter,
-            'retryAfter',
-            60,
+    test(
+      'throws RateLimitException with default retryAfter when header missing',
+      () async {
+        when(
+          () => mockHttpClient.post(
+            any(),
+            headers: any(named: 'headers'),
+            body: any(named: 'body'),
           ),
+        ).thenAnswer((_) async => http.Response('{}', 429));
+
+        await expectLater(
+          apiClient.fetchSuggestions(request),
+          throwsA(
+            isA<RateLimitException>().having(
+              (e) => e.retryAfter,
+              'retryAfter',
+              60,
+            ),
+          ),
+        );
+      },
+    );
+
+    test('throws ServerException on 500', () async {
+      when(
+        () => mockHttpClient.post(
+          any(),
+          headers: any(named: 'headers'),
+          body: any(named: 'body'),
         ),
-      );
-    });
+      ).thenAnswer((_) async => http.Response('{}', 500));
 
-    test('throws ServerException on 500', () {
-      when(() => mockHttpClient.post(any(), headers: any(named: 'headers'), body: any(named: 'body')))
-          .thenAnswer((_) async => http.Response('{}', 500));
-
-      expectLater(
+      await expectLater(
         apiClient.fetchSuggestions(request),
         throwsA(isA<ServerException>()),
       );
     });
 
-    test('throws ServerException on 503', () {
-      when(() => mockHttpClient.post(any(), headers: any(named: 'headers'), body: any(named: 'body')))
-          .thenAnswer((_) async => http.Response('{}', 503));
+    test('throws ServerException on 503', () async {
+      when(
+        () => mockHttpClient.post(
+          any(),
+          headers: any(named: 'headers'),
+          body: any(named: 'body'),
+        ),
+      ).thenAnswer((_) async => http.Response('{}', 503));
 
-      expectLater(
+      await expectLater(
         apiClient.fetchSuggestions(request),
         throwsA(isA<ServerException>()),
       );
     });
 
-    test('throws ServerException on unexpected status codes', () {
-      when(() => mockHttpClient.post(any(), headers: any(named: 'headers'), body: any(named: 'body')))
-          .thenAnswer((_) async => http.Response('{}', 401));
+    test('throws ServerException on unexpected status codes', () async {
+      when(
+        () => mockHttpClient.post(
+          any(),
+          headers: any(named: 'headers'),
+          body: any(named: 'body'),
+        ),
+      ).thenAnswer((_) async => http.Response('{}', 401));
 
-      expectLater(
+      await expectLater(
         apiClient.fetchSuggestions(request),
         throwsA(isA<ServerException>()),
       );
