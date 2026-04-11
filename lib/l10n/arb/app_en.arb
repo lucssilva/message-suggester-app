@@ -3,5 +3,77 @@
     "counterAppBarTitle": "Counter",
     "@counterAppBarTitle": {
         "description": "Text shown in the AppBar of the Counter Page"
+    },
+    "suggestionsTitle": "Message Suggester",
+    "@suggestionsTitle": {
+        "description": "Title shown in the AppBar of the Suggestions Page"
+    },
+    "getSuggestions": "Get Suggestions",
+    "@getSuggestions": {
+        "description": "Button label to fetch suggestions"
+    },
+    "occasionLabel": "Select occasion",
+    "@occasionLabel": {
+        "description": "Placeholder for occasion dropdown"
+    },
+    "relationshipLabel": "Select relationship",
+    "@relationshipLabel": {
+        "description": "Placeholder for relationship dropdown"
+    },
+    "occasionBirthday": "Birthday",
+    "@occasionBirthday": {
+        "description": "Birthday occasion preset"
+    },
+    "occasionAnniversary": "Anniversary",
+    "@occasionAnniversary": {
+        "description": "Anniversary occasion preset"
+    },
+    "occasionWedding": "Wedding",
+    "@occasionWedding": {
+        "description": "Wedding occasion preset"
+    },
+    "occasionGraduation": "Graduation",
+    "@occasionGraduation": {
+        "description": "Graduation occasion preset"
+    },
+    "occasionThankYou": "Thank You",
+    "@occasionThankYou": {
+        "description": "Thank You occasion preset"
+    },
+    "occasionOther": "Other",
+    "@occasionOther": {
+        "description": "Other occasion option"
+    },
+    "relationshipFriend": "Friend",
+    "@relationshipFriend": {
+        "description": "Friend relationship preset"
+    },
+    "relationshipFamily": "Family",
+    "@relationshipFamily": {
+        "description": "Family relationship preset"
+    },
+    "relationshipPartner": "Partner",
+    "@relationshipPartner": {
+        "description": "Partner relationship preset"
+    },
+    "relationshipColleague": "Colleague",
+    "@relationshipColleague": {
+        "description": "Colleague relationship preset"
+    },
+    "relationshipOther": "Other",
+    "@relationshipOther": {
+        "description": "Other relationship option"
+    },
+    "headlineText": "Get personalized gift card messages",
+    "@headlineText": {
+        "description": "Headline text on the suggestions page"
+    },
+    "enterOccasion": "Enter occasion",
+    "@enterOccasion": {
+        "description": "Placeholder for custom occasion input"
+    },
+    "enterRelationship": "Enter relationship",
+    "@enterRelationship": {
+        "description": "Placeholder for custom relationship input"
     }
 }

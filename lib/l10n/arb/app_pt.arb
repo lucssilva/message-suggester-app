@@ -1,0 +1,22 @@
+{
+    "@@locale": "pt",
+    "counterAppBarTitle": "Contador",
+    "suggestionsTitle": "Sugeridor de Mensagens",
+    "getSuggestions": "Obter Sugestões",
+    "occasionLabel": "Selecione a ocasião",
+    "relationshipLabel": "Selecione o relacionamento",
+    "occasionBirthday": "Aniversário",
+    "occasionAnniversary": "Aniversário de Casamento",
+    "occasionWedding": "Casamento",
+    "occasionGraduation": "Formatura",
+    "occasionThankYou": "Obrigado",
+    "occasionOther": "Outro",
+    "relationshipFriend": "Amigo",
+    "relationshipFamily": "Família",
+    "relationshipPartner": "Parceiro(a)",
+    "relationshipColleague": "Colega",
+    "relationshipOther": "Outro",
+    "headlineText": "Receba mensagens personalizadas para cartões presente",
+    "enterOccasion": "Digite a ocasião",
+    "enterRelationship": "Digite o relacionamento"
+}
